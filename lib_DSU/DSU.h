@@ -1,6 +1,6 @@
 // Copyright 2026 Kutyaev Egor
-#ifndef LIB_DSU_H_
-#define LIB_DSU_H_
+#ifndef LIB_DSU_DSU_H_
+#define LIB_DSU_DSU_H_
 
 class DSU {
   unsigned int* _parent;
@@ -37,4 +37,4 @@ class DSU {
   }
 };
 
-#endif  // LIB_DSU_H_
+#endif  // LIB_DSU_DSU_H_
