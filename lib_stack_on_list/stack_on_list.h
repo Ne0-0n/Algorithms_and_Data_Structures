@@ -7,7 +7,6 @@
 
 #include "../lib_list/list.h"
 
-// Copying and destruction are handled by List
 template <class T>
 class TStackOnList {
   List<T> _list;

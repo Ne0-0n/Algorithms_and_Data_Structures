@@ -31,7 +31,6 @@ class TStackQueue {
     _data = new T[size];
   }
 
-  // Delegation: if copying an element throws, the destructor frees _data
   TStackQueue(const TStackQueue& other) : TStackQueue(other._size) {
     for (size_t i = 0; i < other._count; ++i) {
       push(other._data[other.index(i)]);
@@ -65,7 +64,6 @@ class TStackQueue {
     ++_count;
   }
 
-  // Queue behaviour: takes the oldest element
   T pop_front() {
     check_not_empty();
     T val = _data[_head];
@@ -74,7 +72,6 @@ class TStackQueue {
     return val;
   }
 
-  // Stack behaviour: takes the newest element
   T pop_back() {
     check_not_empty();
     T val = _data[index(_count - 1)];

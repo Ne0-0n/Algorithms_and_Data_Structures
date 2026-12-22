@@ -55,7 +55,6 @@ TEST(DoubleList, InsertAndEraseKeepLinks) {
   EXPECT_EQ(to_vector(list), (std::vector<int>{1, 2, 3}));
   list.erase(list.find(2));
   EXPECT_EQ(to_vector(list), (std::vector<int>{1, 3}));
-  // pop_back walks through _prev, so it checks the backward links
   list.pop_back();
   EXPECT_EQ(list.back(), 1);
   list.pop_back();

@@ -60,7 +60,6 @@ class List {
       return tmp;
     }
 
-    // Only forward; stops at end() if n is too big
     Iterator& operator+=(size_t n) {
       while (n > 0 && p_cur != nullptr) {
         p_cur = p_cur->_next;
@@ -81,7 +80,6 @@ class List {
 
   List() : _head(nullptr), _tail(nullptr), _size(0) {}
 
-  // Delegation: if push_back throws, the destructor frees the nodes
   List(const List& other) : List() {
     for (const T& val : other) {
       push_back(val);
@@ -149,7 +147,6 @@ class List {
     --_size;
   }
 
-  // O(n): a singly linked list has to find the previous node
   void pop_back() {
     check_not_empty();
     if (_head == _tail) {
@@ -179,7 +176,6 @@ class List {
     return iterator(node);
   }
 
-  // Returns the element that follows the erased one
   iterator erase_after(iterator pos) {
     if (pos.p_cur == nullptr || pos.p_cur->_next == nullptr) {
       throw std::out_of_range{"ERROR: Nothing to erase"};

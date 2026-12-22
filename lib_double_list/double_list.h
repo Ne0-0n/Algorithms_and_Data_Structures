@@ -62,7 +62,6 @@ class DoubleList {
       return tmp;
     }
 
-    // Only forward; stops at end() if n is too big
     Iterator& operator+=(size_t n) {
       while (n > 0 && p_cur != nullptr) {
         p_cur = p_cur->_next;
@@ -83,7 +82,6 @@ class DoubleList {
 
   DoubleList() : _head(nullptr), _tail(nullptr), _size(0) {}
 
-  // Delegation: if push_back throws, the destructor frees the nodes
   DoubleList(const DoubleList& other) : DoubleList() {
     for (const T& val : other) {
       push_back(val);
@@ -134,7 +132,6 @@ class DoubleList {
     erase(iterator(_tail));
   }
 
-  // Inserts before pos; insert(end(), val) appends
   iterator insert(iterator pos, const T& val) {
     Node<T>* next = pos.p_cur;
     Node<T>* prev = next != nullptr ? next->_prev : _tail;
@@ -153,7 +150,6 @@ class DoubleList {
     return iterator(node);
   }
 
-  // Returns the element that follows the erased one
   iterator erase(iterator pos) {
     Node<T>* node = pos.p_cur;
     if (node == nullptr) {

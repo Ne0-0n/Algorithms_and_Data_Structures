@@ -21,6 +21,8 @@ add_subdirectory(lib_queue_on_mass)
 
 add_subdirectory(lib_stack_queue)
 
+add_subdirectory(lib_multi_stack)
+
 add_subdirectory(lib_stack_on_list)
 
 add_subdirectory(lib_queue_on_list)
