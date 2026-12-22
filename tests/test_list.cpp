@@ -47,21 +47,6 @@ TEST(List, ThrowsOnEmpty) {
   EXPECT_THROW(list.back(), std::out_of_range);
 }
 
-TEST(List, InsertAndEraseKeepTail) {
-  List<int> list;
-  list.push_back(1);
-  list.insert_after(list.begin(), 3);
-  list.insert_after(list.begin(), 2);
-  EXPECT_EQ(to_vector(list), (std::vector<int>{1, 2, 3}));
-  EXPECT_EQ(list.back(), 3);
-  list.erase_after(list.begin() + 1);
-  EXPECT_EQ(list.back(), 2);
-  list.push_back(4);
-  EXPECT_EQ(to_vector(list), (std::vector<int>{1, 2, 4}));
-  EXPECT_THROW(list.insert_after(list.end(), 5), std::out_of_range);
-  EXPECT_THROW(list.erase_after(list.find(4)), std::out_of_range);
-}
-
 TEST(List, IteratorOperations) {
   List<int> list;
   list.push_back(1);

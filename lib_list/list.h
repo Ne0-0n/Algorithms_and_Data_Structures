@@ -28,7 +28,6 @@ class List {
   template <class Type>
   class Iterator {
     ListNode<T>* p_cur;
-    friend class List<T>;
 
    public:
     explicit Iterator(ListNode<T>* ptr = nullptr) { p_cur = ptr; }
@@ -161,41 +160,6 @@ class List {
     _tail = prev;
     _tail->_next = nullptr;
     --_size;
-  }
-
-  iterator insert_after(iterator pos, const T& val) {
-    if (pos.p_cur == nullptr) {
-      throw std::out_of_range{"ERROR: Can't insert after end()"};
-    }
-    ListNode<T>* node = new ListNode<T>{val, pos.p_cur->_next};
-    pos.p_cur->_next = node;
-    if (pos.p_cur == _tail) {
-      _tail = node;
-    }
-    ++_size;
-    return iterator(node);
-  }
-
-  iterator erase_after(iterator pos) {
-    if (pos.p_cur == nullptr || pos.p_cur->_next == nullptr) {
-      throw std::out_of_range{"ERROR: Nothing to erase"};
-    }
-    ListNode<T>* node = pos.p_cur->_next;
-    pos.p_cur->_next = node->_next;
-    if (node == _tail) {
-      _tail = pos.p_cur;
-    }
-    delete node;
-    --_size;
-    return iterator(pos.p_cur->_next);
-  }
-
-  iterator find(const T& val) {
-    iterator it = begin();
-    while (it != end() && !(*it == val)) {
-      ++it;
-    }
-    return it;
   }
 
   void clear() noexcept {

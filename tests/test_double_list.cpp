@@ -47,19 +47,27 @@ TEST(DoubleList, ThrowsOnEmpty) {
   EXPECT_THROW(list.back(), std::out_of_range);
 }
 
-TEST(DoubleList, InsertAndEraseKeepLinks) {
+TEST(DoubleList, PushAndPopKeepLinks) {
   DoubleList<int> list;
-  list.insert(list.end(), 3);
-  list.insert(list.begin(), 1);
-  list.insert(list.begin() + 1, 2);
+  list.push_back(2);
+  list.push_front(1);
+  list.push_back(3);
   EXPECT_EQ(to_vector(list), (std::vector<int>{1, 2, 3}));
-  list.erase(list.find(2));
-  EXPECT_EQ(to_vector(list), (std::vector<int>{1, 3}));
+  list.pop_back();
+  EXPECT_EQ(to_vector(list), (std::vector<int>{1, 2}));
+  list.push_front(0);
+  list.pop_front();
+  EXPECT_EQ(list.front(), 1);
   list.pop_back();
   EXPECT_EQ(list.back(), 1);
   list.pop_back();
   EXPECT_TRUE(list.is_empty());
-  EXPECT_THROW(list.erase(list.end()), std::out_of_range);
+  list.push_front(5);
+  EXPECT_EQ(list.front(), 5);
+  EXPECT_EQ(list.back(), 5);
+  list.pop_front();
+  EXPECT_TRUE(list.is_empty());
+  EXPECT_TRUE(list.begin() == list.end());
 }
 
 TEST(DoubleList, IteratorOperations) {

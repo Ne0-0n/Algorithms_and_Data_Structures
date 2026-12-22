@@ -2,17 +2,31 @@
 #ifndef LIB_DSU_DSU_H_
 #define LIB_DSU_DSU_H_
 
+#include <cstddef>
+#include <stdexcept>
+
 class DSU {
-  unsigned int* _parent;
   size_t _size;
+  unsigned int* _parent;
   unsigned int* _rank;
 
- public:
-  explicit DSU(size_t size) {
-    _size = size;
-    _parent = new unsigned int[size];
-    _rank = new unsigned int[size];
+  void check(unsigned int elem) const {
+    if (elem >= _size) {
+      throw std::out_of_range{"ERROR: DSU element is out of range"};
+    }
   }
+
+ public:
+  explicit DSU(size_t size)
+      : _size(size),
+        _parent(new unsigned int[size]),
+        _rank(new unsigned int[size]()) {
+    for (size_t i = 0; i < size; ++i) {
+      _parent[i] = static_cast<unsigned int>(i);
+    }
+  }
+  DSU(const DSU&) = delete;
+
   ~DSU() {
     delete[] _parent;
     delete[] _rank;
@@ -35,6 +49,7 @@ class DSU {
   }
 
   unsigned int find(unsigned int elem) {
+    check(elem);
     if (_parent[elem] == elem) {
       return elem;
     }

@@ -28,7 +28,6 @@ class DoubleList {
   template <class Type>
   class Iterator {
     Node<T>* p_cur;
-    friend class DoubleList<T>;
 
    public:
     explicit Iterator(Node<T>* ptr = nullptr) { p_cur = ptr; }
@@ -61,7 +60,6 @@ class DoubleList {
       p_cur = p_cur->_next;
       return tmp;
     }
-
     Iterator& operator+=(size_t n) {
       while (n > 0 && p_cur != nullptr) {
         p_cur = p_cur->_next;
@@ -81,7 +79,6 @@ class DoubleList {
   typedef Iterator<const T> const_iterator;
 
   DoubleList() : _head(nullptr), _tail(nullptr), _size(0) {}
-
   DoubleList(const DoubleList& other) : DoubleList() {
     for (const T& val : other) {
       push_back(val);
@@ -119,65 +116,52 @@ class DoubleList {
     return _tail->data_;
   }
 
-  void push_front(const T& val) { insert(begin(), val); }
-  void push_back(const T& val) { insert(end(), val); }
+  void push_front(const T& val) {
+    Node<T>* node = new Node<T>{val, _head, nullptr};
+    if (_head != nullptr) {
+      _head->_prev = node;
+    } else {
+      _tail = node;
+    }
+    _head = node;
+    ++_size;
+  }
+
+  void push_back(const T& val) {
+    Node<T>* node = new Node<T>{val, nullptr, _tail};
+    if (_tail != nullptr) {
+      _tail->_next = node;
+    } else {
+      _head = node;
+    }
+    _tail = node;
+    ++_size;
+  }
 
   void pop_front() {
     check_not_empty();
-    erase(begin());
+    Node<T>* node = _head;
+    _head = node->_next;
+    if (_head != nullptr) {
+      _head->_prev = nullptr;
+    } else {
+      _tail = nullptr;
+    }
+    delete node;
+    --_size;
   }
 
   void pop_back() {
     check_not_empty();
-    erase(iterator(_tail));
-  }
-
-  iterator insert(iterator pos, const T& val) {
-    Node<T>* next = pos.p_cur;
-    Node<T>* prev = next != nullptr ? next->_prev : _tail;
-    Node<T>* node = new Node<T>{val, next, prev};
-    if (prev != nullptr) {
-      prev->_next = node;
+    Node<T>* node = _tail;
+    _tail = node->_prev;
+    if (_tail != nullptr) {
+      _tail->_next = nullptr;
     } else {
-      _head = node;
-    }
-    if (next != nullptr) {
-      next->_prev = node;
-    } else {
-      _tail = node;
-    }
-    ++_size;
-    return iterator(node);
-  }
-
-  iterator erase(iterator pos) {
-    Node<T>* node = pos.p_cur;
-    if (node == nullptr) {
-      throw std::out_of_range{"ERROR: Can't erase end()"};
-    }
-    Node<T>* next = node->_next;
-    Node<T>* prev = node->_prev;
-    if (prev != nullptr) {
-      prev->_next = next;
-    } else {
-      _head = next;
-    }
-    if (next != nullptr) {
-      next->_prev = prev;
-    } else {
-      _tail = prev;
+      _head = nullptr;
     }
     delete node;
     --_size;
-    return iterator(next);
-  }
-
-  iterator find(const T& val) {
-    iterator it = begin();
-    while (it != end() && !(*it == val)) {
-      ++it;
-    }
-    return it;
   }
 
   void clear() noexcept {
